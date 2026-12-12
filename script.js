@@ -216,6 +216,29 @@ const titleObserver = new IntersectionObserver((entries) => {
 
 titleTargets.forEach(el => titleObserver.observe(el));
 
+/* ─── News Ticker Autoscroll ─────────────────────────────────────────────── */
+
+(function () {
+  const viewport = document.getElementById('newsViewport');
+  const list = document.getElementById('newsList');
+  if (!viewport || !list) return;
+
+  const originalHeight = list.scrollHeight;
+  // Only scroll if the content actually overflows the viewport.
+  if (originalHeight <= viewport.clientHeight) return;
+
+  // Duplicate the items once so the loop can wrap seamlessly.
+  const clone = list.cloneNode(true);
+  clone.removeAttribute('id');
+  Array.from(clone.children).forEach(li => list.appendChild(li));
+
+  const pxPerSecond = 22;
+  const duration = originalHeight / pxPerSecond;
+  list.style.setProperty('--news-scroll-distance', `-${originalHeight}px`);
+  list.style.animationDuration = `${duration}s`;
+  list.classList.add('autoscroll');
+})();
+
 /* ─── Nav Active Style ───────────────────────────────────────────────────── */
 
 const style = document.createElement('style');
