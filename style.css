@@ -557,7 +557,7 @@ img { max-width: 100%; display: block; }
 
 .news-viewport {
   position: relative;
-  height: 148px;
+  height: 185px;
   overflow: hidden;
   mask-image: linear-gradient(to bottom, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 12px, black calc(100% - 12px), transparent 100%);
